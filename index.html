@@ -115,6 +115,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reduce && !sessionStorage.getItem('introSeen')) {
+          sessionStorage.setItem('introSeen', '1');
+          document.documentElement.classList.add('intro-on');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
     :root {
       --cream: #f7f3ee;
@@ -672,13 +683,43 @@
     .cookie-reject { background: transparent; color: rgba(247,243,238,0.4); border: 1px solid rgba(247,243,238,0.15); padding: 0.65rem 1.2rem; font-family: 'Outfit', sans-serif; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; border-radius: 2px; transition: all 0.2s; }
     .cookie-reject:hover { border-color: rgba(247,243,238,0.3); color: rgba(247,243,238,0.6); }
 
+    /* PANTALLA DE ENTRADA (solo la primera vez de cada visita) */
+    #intro { display: none; position: fixed; inset: 0; z-index: 1000; background: #1a1714; flex-direction: column;
+      align-items: center; justify-content: center; gap: 1.3rem; padding: 2rem; text-align: center;
+      animation: introOut .7s ease 1.75s forwards; }
+    html.intro-on #intro { display: flex; }
+    html.intro-on { --intro: 1.8s; }
+    .intro-house { width: 112px; height: auto; overflow: visible; }
+    .intro-house path, .intro-house rect { fill: none; stroke: #d4b07a; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
+      stroke-dasharray: 1; stroke-dashoffset: 1; animation: introDraw .8s ease forwards; }
+    .intro-house .i-roof { animation-delay: .1s; }
+    .intro-house .i-walls { animation-delay: .45s; }
+    .intro-house .i-win { animation-delay: .8s; }
+    .intro-word { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 6vw, 2.6rem); font-weight: 400;
+      letter-spacing: 0.14em; text-transform: uppercase; color: #f7f3ee; opacity: 0; animation: introUp .6s ease .7s forwards; }
+    .intro-word span { color: #d4b07a; }
+    .intro-line { width: 0; height: 1px; background: #b8975a; animation: introLine .7s ease .9s forwards; }
+    .intro-tag { font-size: 0.7rem; letter-spacing: 0.3em; line-height: 2; text-transform: uppercase; color: rgba(247,243,238,0.6);
+      opacity: 0; animation: introUp .6s ease 1.1s forwards; }
+    html.intro-on .hero-title { animation-delay: calc(var(--intro) + .1s); }
+    html.intro-on .hero-subtitle { animation-delay: calc(var(--intro) + .15s); }
+    html.intro-on .hero-btns { animation-delay: calc(var(--intro) + .2s); }
+    html.intro-on .hero-stats { animation-delay: calc(var(--intro) + .25s); }
+    html.intro-on .hero-badge { animation-delay: calc(var(--intro) + .3s); }
+    html.intro-on .sk-sun { animation-delay: calc(var(--intro) + .1s); }
+    @keyframes introDraw { to { stroke-dashoffset: 0; } }
+    @keyframes introUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    @keyframes introLine { to { width: min(260px, 60vw); } }
+    @keyframes introOut { to { opacity: 0; visibility: hidden; } }
+    @media (prefers-reduced-motion: reduce) { #intro { display: none !important; } html.intro-on { --intro: 0s; } }
+
     /* SKYLINE ANIMADO DEL HERO */
     .hero-skyline { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; overflow: visible; }
     .hero-badge { z-index: 2; }
-    .sk-b { transform-box: fill-box; transform-origin: 50% 100%; animation: skRise 1s cubic-bezier(.2,.8,.2,1) both; animation-delay: var(--d, 0s); }
-    .sk-w { fill: rgba(212,176,122,.16); opacity: 0; animation: skWin .5s ease forwards; animation-delay: var(--wd, 1.2s); }
+    .sk-b { transform-box: fill-box; transform-origin: 50% 100%; animation: skRise 1s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--d, 0s) + var(--intro, 0s)); }
+    .sk-w { fill: rgba(212,176,122,.16); opacity: 0; animation: skWin .5s ease forwards; animation-delay: calc(var(--wd, 1.2s) + var(--intro, 0s)); }
     .sk-w.on { fill: #e6c78e; }
-    .sk-w.on.blink { animation: skWin .5s ease forwards, skBlink var(--bd, 5s) ease-in-out infinite; animation-delay: var(--wd, 1.2s), calc(var(--wd, 1.2s) + .8s); }
+    .sk-w.on.blink { animation: skWin .5s ease forwards, skBlink var(--bd, 5s) ease-in-out infinite; animation-delay: calc(var(--wd, 1.2s) + var(--intro, 0s)), calc(var(--wd, 1.2s) + var(--intro, 0s) + .8s); }
     .sk-beacon { animation: skBeacon 2.4s ease-in-out infinite 2s; }
     .sk-sun { transform-box: fill-box; animation: skSun 2.4s .1s cubic-bezier(.2,.7,.2,1) both; }
     .sk-cloud { animation: skDrift 38s ease-in-out infinite alternate; }
@@ -779,6 +820,18 @@
   </style>
 </head>
 <body>
+
+<!-- ENTRADA ANIMADA -->
+<div id="intro" aria-hidden="true">
+  <svg class="intro-house" viewBox="0 0 120 100" focusable="false">
+    <path class="i-roof" pathLength="1" d="M8 54 L60 12 L112 54"/>
+    <path class="i-walls" pathLength="1" d="M24 44 V90 H96 V44"/>
+    <rect class="i-win" pathLength="1" x="50" y="58" width="20" height="20"/>
+  </svg>
+  <div class="intro-word"><span>Fincas</span>Moreno</div>
+  <div class="intro-line"></div>
+  <div class="intro-tag">Administración de fincas<br/>Desde 1998</div>
+</div>
 
 <!-- NAV -->
 <nav id="mainNav">
