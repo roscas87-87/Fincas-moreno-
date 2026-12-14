@@ -690,6 +690,20 @@
     .cookie-reject { background: transparent; color: rgba(247,243,238,0.4); border: 1px solid rgba(247,243,238,0.15); padding: 0.65rem 1.2rem; font-family: 'Outfit', sans-serif; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; border-radius: 2px; transition: all 0.2s; }
     .cookie-reject:hover { border-color: rgba(247,243,238,0.3); color: rgba(247,243,238,0.6); }
 
+    /* ANIMACIONES EXTRA (se desactivan con "reducir movimiento") */
+    @media (prefers-reduced-motion: no-preference) {
+      .btn-primary, .form-submit { animation: btnGlow 4.5s ease-in-out 3s infinite; }
+      @keyframes btnGlow { 0%, 72%, 100% { box-shadow: 0 0 0 0 rgba(184,151,90,0); } 86% { box-shadow: 0 0 0 11px rgba(184,151,90,0.22); } }
+      .service-icon-wrap { transition: transform .35s ease, background .35s ease, border-color .35s ease; }
+      .service-card:hover .service-icon-wrap { transform: translateY(-4px) rotate(-6deg); background: rgba(184,151,90,0.12); border-color: var(--gold); }
+      html.js-draw .service-icon * { stroke-dasharray: 1; stroke-dashoffset: 1; }
+      html.js-draw .service-card.visible .service-icon * { animation: iconDraw 1.1s ease .25s forwards; }
+      @keyframes iconDraw { to { stroke-dashoffset: 0; } }
+      html.js-draw .process-steps::before { transform: scaleX(0); transform-origin: left center; transition: transform 1.6s ease; }
+      html.js-draw .process-steps.go::before { transform: scaleX(1); background: var(--gold); }
+      html.js-draw .process-step .step-num { transition: background .5s, color .5s, border-color .5s, transform .5s; }
+      html.js-draw .process-step.lit .step-num { background: var(--gold); color: var(--dark); border-color: var(--gold); transform: scale(1.08); }
+    }
     /* PANTALLA DE ENTRADA (solo la primera vez de cada visita) */
     #intro { display: none; position: fixed; inset: 0; z-index: 1000; background: #1a1714; flex-direction: column;
       align-items: center; justify-content: center; gap: 1.3rem; padding: 2rem; text-align: center;
@@ -1345,6 +1359,40 @@
       window.open('https://wa.me/34668558159?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
       note.textContent = 'Se ha abierto WhatsApp con tu consulta. Pulsa enviar allí para que nos llegue.';
     });
+  })();
+
+  // Animaciones extra: contadores, iconos y pasos
+  (function () {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.documentElement.classList.add('js-draw');
+    document.querySelectorAll('.service-icon *').forEach(function (n) { n.setAttribute('pathLength', '1'); });
+    var wait = document.documentElement.classList.contains('intro-on') ? 2700 : 1000;
+    document.querySelectorAll('.hero-stat-num').forEach(function (el) {
+      var m = el.textContent.trim().match(/^(\D*)(\d+)(\D*)$/);
+      if (!m) return;
+      var pre = m[1], target = parseInt(m[2], 10), post = m[3];
+      el.textContent = pre + '0' + post;
+      setTimeout(function () {
+        var t0 = null, dur = 1500;
+        function tick(ts) {
+          if (t0 === null) t0 = ts;
+          var p = Math.min((ts - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+          el.textContent = pre + Math.round(target * e) + post;
+          if (p < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }, wait);
+    });
+    var steps = document.querySelector('.process-steps');
+    if (steps && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (en) {
+        if (!en[0].isIntersecting) return;
+        io.disconnect();
+        steps.classList.add('go');
+        steps.querySelectorAll('.process-step').forEach(function (st, i) { setTimeout(function () { st.classList.add('lit'); }, 350 + i * 450); });
+      }, { threshold: 0.4 });
+      io.observe(steps);
+    }
   })();
 
   // Reveal

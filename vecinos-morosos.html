@@ -151,6 +151,9 @@
       .hamburger { display: flex; }
     }
   </style>
+  <style>
+    #readbar { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: #b8975a; z-index: 200; pointer-events: none; }
+  </style>
 </head>
 <body>
 
@@ -441,6 +444,15 @@
   window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 40));
   function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); document.getElementById('hamburger').classList.toggle('open'); }
   function closeMenu() { document.getElementById('mobileMenu').classList.remove('open'); document.getElementById('hamburger').classList.remove('open'); }
+</script>
+<div id="readbar" aria-hidden="true"></div>
+<script>
+  (function () {
+    var b = document.getElementById('readbar');
+    if (!b || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    function u() { var h = document.documentElement.scrollHeight - window.innerHeight; b.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%'; }
+    window.addEventListener('scroll', u, { passive: true }); u();
+  })();
 </script>
 </body>
 </html>
