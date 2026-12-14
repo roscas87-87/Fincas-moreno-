@@ -191,6 +191,7 @@
 
     <h2 id="por-que">Una administración cercana</h2>
     <p>Una administración cercana permite resolver rápido las incidencias del edificio y mantener un trato directo con el presidente y los vecinos.</p>
+    
 
     <h2 id="servicios">Qué incluye la administración de tu comunidad</h2>
     <ul>
@@ -239,6 +240,9 @@
     <li><a href="administrador-fincas-armilla.html">Armilla</a></li>
     <li><a href="administrador-fincas-granada.html">Granada</a></li>
     <li><a href="administrador-fincas-las-gabias.html">Las Gabias</a></li>
+    <li><a href="administrador-fincas-maracena.html">Maracena</a></li>
+    <li><a href="administrador-fincas-la-chana-granada.html">La Chana</a></li>
+    <li><a href="zonas-de-actuacion.html">Todas las zonas</a></li>
     <li><a href="administrador-fincas-churriana-de-la-vega.html">Churriana de la Vega</a></li>
     <li><a href="index.html#contacto">Contacto</a></li>
     <li><a href="politica-privacidad.html">Política de Privacidad</a></li>
@@ -257,6 +261,15 @@
   window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 40));
   function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); document.getElementById('hamburger').classList.toggle('open'); }
   function closeMenu() { document.getElementById('mobileMenu').classList.remove('open'); document.getElementById('hamburger').classList.remove('open'); }
+</script>
+<div id="readbar" aria-hidden="true"></div>
+<script>
+  (function () {
+    var b = document.getElementById('readbar');
+    if (!b || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    function u() { var h = document.documentElement.scrollHeight - window.innerHeight; b.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%'; }
+    window.addEventListener('scroll', u, { passive: true }); u();
+  })();
 </script>
 </body>
 </html>
