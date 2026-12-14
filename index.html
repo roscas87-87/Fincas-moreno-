@@ -22,6 +22,12 @@
   <link rel="icon" type="image/png" href="logo.png" />
   <link rel="shortcut icon" type="image/png" href="logo.png" />
   <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"WebSite","@id":"https://fincasmoreno.es/#website","url":"https://fincasmoreno.es/","name":"FincasMoreno","inLanguage":"es-ES"},
+    {"@type":"Organization","@id":"https://fincasmoreno.es/#organization","name":"FincasMoreno","url":"https://fincasmoreno.es/","logo":"https://fincasmoreno.es/logo.png","email":"info@fincasmoreno.es","telephone":"+34668558159"}
+  ]}
+  </script>
+  <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
@@ -106,7 +112,7 @@
         "name": "¿Puedo ver los gastos de mi comunidad en tiempo real?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Sí. A través de nuestra plataforma Netfincas (disponible próximamente), cualquier propietario puede consultar el estado de cuentas, recibos, actas y el histórico de incidencias desde su móvil en cualquier momento."
+          "text": "Sí. Estamos preparando la plataforma Netfincas (disponible próximamente), con la que cualquier propietario podrá consultar cuentas, recibos, actas e incidencias desde su móvil. Mientras tanto, te enviamos esa información cuando la pidas."
         }
       }
     ]
@@ -558,6 +564,7 @@
     .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
     .form-label { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
     .form-input, .form-textarea { background: var(--warm-white); border: 1px solid var(--border); padding: 0.85rem 1rem; font-family: 'Outfit', sans-serif; font-size: 0.88rem; color: var(--dark); border-radius: 2px; transition: border-color 0.2s; outline: none; }
+    select.form-input { appearance: auto; }
     .form-input:focus, .form-textarea:focus { border-color: var(--gold); }
     .form-textarea { resize: vertical; min-height: 120px; }
     .form-submit { background: var(--gold); color: var(--dark); border: none; padding: 1rem 2.5rem; font-family: 'Outfit', sans-serif; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; border-radius: 2px; transition: background 0.25s, transform 0.2s; align-self: flex-start; }
@@ -926,8 +933,8 @@
     </div>
     <div class="service-card reveal">
       <div class="service-icon-wrap"><svg class="service-icon" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
-      <h3 class="service-name">Plataforma Digital 24/7</h3>
-      <p class="service-desc">Acceso a tu área de propietario online: consulta documentos, recibos, actas de reuniones e incidencias en cualquier momento desde tu móvil o tablet.</p>
+      <h3 class="service-name">Plataforma digital (próximamente)</h3>
+      <p class="service-desc">Muy pronto tendrás un área de propietario online para consultar documentos, recibos, actas e incidencias desde tu móvil o tablet. Mientras tanto, te los enviamos cuando los necesites.</p>
     </div>
     <div class="service-card reveal">
       <div class="service-icon-wrap"><svg class="service-icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
@@ -945,8 +952,8 @@
     <p class="why-body reveal">En FincasMoreno combinamos la experiencia de una empresa solvente con el trato cercano y personalizado que tu comunidad merece. No somos una gran corporación; somos tu vecino de confianza.</p>
     <div class="why-features reveal">
       <div class="why-feature"><div class="why-dot"></div><div><h3 class="why-feature-title">Administrador dedicado</h3><div class="why-feature-text">Tendrás siempre el mismo gestor asignado a tu comunidad. Sin rotaciones, sin impersonalidad.</div></div></div>
-      <div class="why-feature"><div class="why-dot"></div><div><h3 class="why-feature-title">Respuesta en menos de 24 horas</h3><div class="why-feature-text">Garantizamos respuesta a cualquier incidencia o consulta en el mismo día laborable.</div></div></div>
-      <div class="why-feature"><div class="why-dot"></div><div><h3 class="why-feature-title">Tecnología y transparencia</h3><div class="why-feature-text">Informes mensuales claros, acceso a toda la documentación online y cero sorpresas en las cuentas.</div></div></div>
+      <div class="why-feature"><div class="why-dot"></div><div><h3 class="why-feature-title">Respuesta en menos de 24 horas</h3><div class="why-feature-text">Respondemos a cualquier incidencia o consulta en menos de 24 horas. Si es una urgencia grave, llámanos al teléfono.</div></div></div>
+      <div class="why-feature"><div class="why-dot"></div><div><h3 class="why-feature-title">Tecnología y transparencia</h3><div class="why-feature-text">Informes mensuales claros, toda la documentación a tu disposición y cero sorpresas en las cuentas.</div></div></div>
     </div>
     <a href="#contacto" class="btn-primary reveal">Hablar con un Experto</a>
   </div>
@@ -961,8 +968,8 @@
           <div class="why-card-item"><div class="why-card-check"><svg viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3"/></svg></div>Gestión sin comisiones ocultas</div>
           <div class="why-card-item"><div class="why-card-check"><svg viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3"/></svg></div>Colegiado con seguro de responsabilidad</div>
           <div class="why-card-item"><div class="why-card-check"><svg viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3"/></svg></div>Informes mensuales automáticos</div>
-          <div class="why-card-item"><div class="why-card-check"><svg viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3"/></svg></div>Plataforma digital para propietarios</div>
-          <div class="why-card-item"><div class="why-card-check"><svg viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3"/></svg></div>Atención de urgencias 24/7</div>
+          <div class="why-card-item"><div class="why-card-check"><svg viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3"/></svg></div>Plataforma digital para propietarios (próximamente)</div>
+          <div class="why-card-item"><div class="why-card-check"><svg viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3"/></svg></div>Urgencias graves atendidas por teléfono</div>
         </div>
       </div>
     </div>
@@ -1050,6 +1057,11 @@
     </div>
     <div class="form-group"><label class="form-label" for="f-email">Email (opcional)</label><input class="form-input" id="f-email" name="email" type="email" autocomplete="email" placeholder="juan@ejemplo.com" /></div>
     <div class="form-group"><label class="form-label" for="f-comunidad">Comunidad / Dirección</label><input class="form-input" id="f-comunidad" name="comunidad" type="text" placeholder="Calle Ejemplo 1, Granada" /></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label" for="f-viviendas">Nº de viviendas (aprox.)</label><input class="form-input" id="f-viviendas" name="viviendas" type="number" min="1" inputmode="numeric" placeholder="Ej. 24" /></div>
+      <div class="form-group"><label class="form-label" for="f-admin">¿Tenéis administrador actualmente?</label><select class="form-input" id="f-admin" name="administrador_actual"><option value="">Selecciona</option><option>Sí</option><option>No</option></select></div>
+    </div>
+    <div class="form-group"><label class="form-label" for="f-motivo">Motivo de la consulta</label><select class="form-input" id="f-motivo" name="motivo"><option value="">Selecciona</option><option>Cambiar de administrador</option><option>Comunidad nueva</option><option>Presupuesto para comparar</option><option>Reclamación o morosidad</option><option>Obras o ayudas</option><option>Otro</option></select></div>
     <div class="form-group"><label class="form-label" for="f-mensaje">¿En qué podemos ayudarte?</label><textarea class="form-textarea" id="f-mensaje" name="mensaje" placeholder="Cuéntanos tu situación..."></textarea></div>
     <label class="form-consent"><input type="checkbox" id="f-consent" name="consentimiento" required /><span>He leído la <a href="politica-privacidad.html">política de privacidad</a> y acepto que FincasMoreno use estos datos para responder a mi consulta.</span></label>
     <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
@@ -1076,7 +1088,7 @@
         <li><span class="pricing-check">✓</span> Convocatoria y acta de junta anual</li>
         <li><span class="pricing-check">✓</span> Cobro de cuotas y morosidad</li>
         <li><span class="pricing-check">✓</span> Atención telefónica y email</li>
-        <li><span class="pricing-check">✓</span> Acceso a plataforma online</li>
+        <li><span class="pricing-check">✓</span> Plataforma online (próximamente)</li>
       </ul>
       <a href="#contacto" class="pricing-btn">Solicitar Presupuesto</a>
     </div>
@@ -1104,7 +1116,7 @@
       <ul class="pricing-features">
         <li><span class="pricing-check">✓</span> Todo lo del plan Completo</li>
         <li><span class="pricing-check">✓</span> Gestión de seguros comunitarios</li>
-        <li><span class="pricing-check">✓</span> Urgencias 24/7</li>
+        <li><span class="pricing-check">✓</span> Urgencias graves por teléfono</li>
         <li><span class="pricing-check">✓</span> Subvenciones y rehabilitación</li>
         <li><span class="pricing-check">✓</span> Acceso prioritario al equipo</li>
         <li><span class="pricing-check">✓</span> Reuniones presenciales ilimitadas</li>
@@ -1144,7 +1156,7 @@
     <div class="faq-item reveal"><h3 class="faq-h"><button type="button" class="faq-question" aria-expanded="false" onclick="toggleFaq(this)"><span class="faq-q-text">¿Tengo que hablar yo con el administrador anterior?</span><span class="faq-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></span></button></h3><div class="faq-answer"><div class="faq-answer-inner">No. Nosotros nos encargamos de toda la comunicación con el administrador saliente. Solo necesitamos que la junta apruebe el cambio y que el presidente firme la documentación necesaria.</div></div></div>
     <div class="faq-item reveal"><h3 class="faq-h"><button type="button" class="faq-question" aria-expanded="false" onclick="toggleFaq(this)"><span class="faq-q-text">¿Cómo reclamáis a los vecinos morosos?</span><span class="faq-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></span></button></h3><div class="faq-answer"><div class="faq-answer-inner">Seguimos un proceso escalado: primero recordatorios amistosos, luego reclamaciones formales por carta certificada y si no hay respuesta, iniciamos el proceso monitorio judicial. Todo sin coste adicional en los planes Completo y Premium.</div></div></div>
     <div class="faq-item reveal"><h3 class="faq-h"><button type="button" class="faq-question" aria-expanded="false" onclick="toggleFaq(this)"><span class="faq-q-text">¿Tenéis contrato de permanencia?</span><span class="faq-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></span></button></h3><div class="faq-answer"><div class="faq-answer-inner">No exigimos permanencia mínima. Trabajamos con contratos anuales renovables. Si la comunidad no está satisfecha puede cambiarnos en la siguiente junta ordinaria. Nuestros clientes llevan con nosotros una media de 9 años.</div></div></div>
-    <div class="faq-item reveal"><h3 class="faq-h"><button type="button" class="faq-question" aria-expanded="false" onclick="toggleFaq(this)"><span class="faq-q-text">¿Puedo ver los gastos de mi comunidad en tiempo real?</span><span class="faq-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></span></button></h3><div class="faq-answer"><div class="faq-answer-inner">Sí. A través de nuestra plataforma Netfincas (disponible próximamente), cualquier propietario puede consultar el estado de cuentas, recibos, actas y el histórico de incidencias desde su móvil en cualquier momento.</div></div></div>
+    <div class="faq-item reveal"><h3 class="faq-h"><button type="button" class="faq-question" aria-expanded="false" onclick="toggleFaq(this)"><span class="faq-q-text">¿Puedo ver los gastos de mi comunidad en tiempo real?</span><span class="faq-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></span></button></h3><div class="faq-answer"><div class="faq-answer-inner">Sí. Estamos preparando la plataforma Netfincas (disponible próximamente), con la que cualquier propietario podrá consultar cuentas, recibos, actas e incidencias desde su móvil. Mientras tanto, te enviamos esa información cuando la pidas.</div></div></div>
   </div>
 </section>
 
@@ -1192,6 +1204,7 @@
     <li><a href="#contacto">Contacto</a></li>
     <li><a href="administrador-fincas-armilla.html">Armilla</a></li>
     <li><a href="administrador-fincas-granada.html">Granada</a></li>
+    <li><a href="administrador-fincas-las-gabias.html">Las Gabias</a></li>
     <li><a href="administrador-fincas-churriana-de-la-vega.html">Churriana de la Vega</a></li>
     <li><a href="politica-privacidad.html">Política de Privacidad</a></li>
     <li><a href="politica-privacidad.html">Aviso Legal</a></li>
@@ -1296,6 +1309,9 @@
         'Teléfono': v('telefono'),
         Email: v('email'),
         'Comunidad / Dirección': v('comunidad'),
+        'Nº de viviendas': v('viviendas'),
+        'Administrador actual': v('administrador_actual'),
+        Motivo: v('motivo'),
         Consulta: v('mensaje')
       };
       if (v('email')) body._replyto = v('email');
@@ -1322,6 +1338,9 @@
       if (v('telefono')) lines.push('Teléfono: ' + v('telefono'));
       if (v('email')) lines.push('Email: ' + v('email'));
       if (v('comunidad')) lines.push('Comunidad: ' + v('comunidad'));
+      if (v('viviendas')) lines.push('Viviendas: ' + v('viviendas'));
+      if (v('administrador_actual')) lines.push('Administrador actual: ' + v('administrador_actual'));
+      if (v('motivo')) lines.push('Motivo: ' + v('motivo'));
       if (v('mensaje')) lines.push('Consulta: ' + v('mensaje'));
       window.open('https://wa.me/34668558159?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
       note.textContent = 'Se ha abierto WhatsApp con tu consulta. Pulsa enviar allí para que nos llegue.';
